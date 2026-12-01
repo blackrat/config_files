@@ -15,7 +15,7 @@ Gem::Specification.new do |spec|
   SUMMARY
 
   spec.homepage    = 'https://github.com/blackrat/config_files'
-  spec.files       = `git ls-files`.split($OUTPUT_RECORD_SEPARATOR)
+  spec.files       = `git ls-files`.split($OUTPUT_RECORD_SEPARATOR).reject { |f| f.start_with?('legacy/') }
   spec.name        = 'config_files'
   spec.require_paths = ['lib']
   spec.version     = ConfigFiles::VERSION
