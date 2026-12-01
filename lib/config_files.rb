@@ -81,8 +81,14 @@ module ConfigFiles
 
     private
 
+    # Only "<file>.<ext>" where a loader is registered for <ext>. Anything else
+    # matching the glob (dds.yaml.save, dds.yaml~, dds.old.yaml) is a stray.
     def directory_listing(directory, file)
-      ::Dir.glob(::File.join(directory, "#{file}.*")).sort
+      ::Dir.glob(::File.join(directory, "#{file}.*")).select { |path| config_file?(path, file) }.sort
+    end
+
+    def config_file?(path, file)
+      ::File.basename(path, ::File.extname(path)) == file.to_s && LoaderFactory.registered?(path)
     end
 
     def first_directory(file, key = config_key)

@@ -6,6 +6,10 @@ module ConfigFiles
       def call(file_name, options = { include_default: true })
         new(options).call(file_name)
       end
+
+      def registered?(file_name, options = { include_default: true })
+        new(options).registered?(file_name)
+      end
     end
 
     private
@@ -53,9 +57,20 @@ module ConfigFiles
     public
 
     def call(file_name)
-      loaders.detect do |_, extensions|
-        extensions.include?(::File.extname(file_name).strip.downcase[1..])
-      end&.first || default_loader
+      registered_loader(file_name) || default_loader
+    end
+
+    # True when a loader is registered for the file's extension. The default
+    # loader is a fallback for explicit calls and does not count.
+    def registered?(file_name)
+      !registered_loader(file_name).nil?
+    end
+
+    private
+
+    def registered_loader(file_name)
+      extension = ::File.extname(file_name).strip.downcase[1..]
+      loaders.detect { |_, extensions| extensions.include?(extension) }&.first
     end
   end
 end
