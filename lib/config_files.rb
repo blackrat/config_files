@@ -14,6 +14,10 @@ require 'yaml'
 class NoDirectoryEntry < NoMethodError; end
 
 module ConfigFiles
+  # A config file loaded to something other than a hash (a top-level list or
+  # scalar), which cannot be merged with its siblings.
+  class InvalidConfigError < StandardError; end
+
   class << self
     def included(base)
       base.class_eval do
@@ -55,8 +59,8 @@ module ConfigFiles
     end
 
     def merged_hash(file)
-      all_config_files(file).inject(::HashWithIndifferentAccess.new) do |master, file|
-        master.deep_merge(FileFactory.call(file))
+      all_config_files(file).inject(::HashWithIndifferentAccess.new) do |master, path|
+        master.deep_merge(load_hash(path))
       end
     end
 
@@ -80,6 +84,16 @@ module ConfigFiles
     alias config_files dynamic_config_files
 
     private
+
+    # An empty or comment-only file loads as nil or false and contributes nothing.
+    def load_hash(path)
+      content = FileFactory.call(path)
+      return {} if content.nil? || content == false
+      return content if content.is_a?(::Hash)
+
+      raise InvalidConfigError,
+            "#{path} must contain a mapping at the top level, but it loaded as #{content.class}"
+    end
 
     # Only "<file>.<ext>" where a loader is registered for <ext>. Anything else
     # matching the glob (dds.yaml.save, dds.yaml~, dds.old.yaml) is a stray.

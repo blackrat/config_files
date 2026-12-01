@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Stray files beside a config file (`dds.yaml.save`, `dds.yaml~`, `dds.old.yaml`) were loaded as YAML and merged over the real config. Only `<name>.<ext>` files with a registered loader (yaml, yml, json, xml, conf, ini) are loaded now.
+- A config file that loaded as something other than a hash crashed the merge with `undefined method 'to_hash'`. Empty and comment-only files now contribute nothing; a top-level list or scalar raises `ConfigFiles::InvalidConfigError` naming the file.
+- YAML files using anchors/aliases, dates or times failed to load on Ruby 3.1+ (Psych 4 safe loading).
 - JSON loader failed on json 3.x (Ruby 4) because options were passed as a positional hash.
 
 ## [0.2.1] - 2025-09-27
