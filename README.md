@@ -5,7 +5,7 @@
 [![Gem Version](https://badge.fury.io/rb/config_files.svg)](https://badge.fury.io/rb/config_files)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Load configuration files from multiple directories and merge them together. Supports YAML, JSON, and other formats.
+Load configuration files from multiple directories and deep-merge them into one hash, exposed through generated class methods. Supports YAML, JSON, XML, INI and conf files, mixed freely.
 
 ## Features
 
