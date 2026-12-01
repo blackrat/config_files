@@ -16,7 +16,7 @@ NC='\033[0m' # No Color
 RUBY_VERSIONS=("2.7.8" "3.0.6" "3.1.4" "3.2.2" "3.3.0" "3.4.1")
 
 # ActiveSupport versions to test
-ACTIVESUPPORT_VERSIONS=("~> 6.1.0" "~> 7.0.0" "~> 7.1.0" "~> 7.2.0")
+ACTIVESUPPORT_VERSIONS=("~> 6.1.0" "~> 7.0.0" "~> 7.1.0" "~> 7.2.0" "~> 8.0.0" "~> 8.1.0")
 
 # Detect which Ruby version manager is available
 RUBY_MANAGER=""
@@ -148,6 +148,11 @@ test_combination() {
     
     # Skip incompatible combinations
     if [[ "$ruby_version" =~ ^2\.[67] ]] && [[ "$activesupport_version" =~ 7\.[12] ]]; then
+        echo -e "${YELLOW}Skipping incompatible combination${NC}"
+        return 0
+    fi
+    # ActiveSupport 8.x requires Ruby 3.2+
+    if [[ "$ruby_version" =~ ^(2\.|3\.[01]) ]] && [[ "$activesupport_version" =~ 8\. ]]; then
         echo -e "${YELLOW}Skipping incompatible combination${NC}"
         return 0
     fi

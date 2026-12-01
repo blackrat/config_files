@@ -34,7 +34,7 @@ This document summarizes the multi-Ruby version testing setup for the ConfigFile
 ### ✅ CI/CD Integration
 
 #### GitHub Actions (`.github/workflows/ci.yml`)
-- **Matrix testing** across Ruby 2.7-3.4 and ActiveSupport 6.1-7.2
+- **Matrix testing** across Ruby 2.7-3.4 and ActiveSupport 6.1-8.1, plus the newest release in CI
 - **Automatic exclusion** of incompatible combinations
 - **RuboCop linting** integration
 - **Free for open source** projects
@@ -91,6 +91,8 @@ This document summarizes the multi-Ruby version testing setup for the ConfigFile
 | 3.4.1        | ✅                | ✅                | ✅                | ✅                |
 
 **Total Combinations Tested**: 20 valid combinations (4 incompatible combinations automatically skipped)
+
+ActiveSupport 8.0 and 8.1 are also tested; they require Ruby 3.2+ and are skipped on older Rubies. The table above predates them.
 
 ## 🛠 Key Features
 

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.2] - 2026-12-01
 
+### Changed
+- ActiveSupport dependency is now `>= 6.1` with no upper bound, allowing 8.x (including 8.0.5.2+, which fixes the `safe_constantize` DoS advisory) and future majors. CI covers 8.0, 8.1 and the newest release.
+
 ### Fixed
 - Stray files beside a config file (`dds.yaml.save`, `dds.yaml~`, `dds.old.yaml`) were loaded as YAML and merged over the real config. Only `<name>.<ext>` files with a registered loader (yaml, yml, json, xml, conf, ini) are loaded now.
 - A config file that loaded as something other than a hash crashed the merge with `undefined method 'to_hash'`. Empty and comment-only files now contribute nothing; a top-level list or scalar raises `ConfigFiles::InvalidConfigError` naming the file.

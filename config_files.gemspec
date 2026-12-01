@@ -22,7 +22,7 @@ Gem::Specification.new do |spec|
   spec.license     = 'MIT'
   spec.required_ruby_version = '>= 2.7.0'
 
-  spec.add_dependency 'activesupport', '>= 6.1', '< 8.0'
+  spec.add_dependency 'activesupport', '>= 6.1'
   spec.add_dependency 'rexml', '~> 3.2'
   spec.metadata['rubygems_mfa_required'] = 'true'
 end
