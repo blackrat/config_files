@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-01
+
+### Fixed
+- Stray files beside a config file (`dds.yaml.save`, `dds.yaml~`, `dds.old.yaml`) were loaded as YAML and merged over the real config. Only `<name>.<ext>` files with a registered loader (yaml, yml, json, xml, conf, ini) are loaded now.
+- JSON loader failed on json 3.x (Ruby 4) because options were passed as a positional hash.
+
 ## [0.2.1] - 2025-09-27
 
 ### Fixed
