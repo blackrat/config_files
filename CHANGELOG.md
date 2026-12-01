@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - ActiveSupport dependency is now `>= 6.1` with no upper bound, allowing 8.x (including 8.0.5.2+, which fixes the `safe_constantize` DoS advisory) and future majors. CI covers 8.0, 8.1 and the newest release.
+- README: security note recommending ActiveSupport >= 8.0.5.2 on Ruby 3.2+, and updated file-matching and error-handling docs.
 
 ### Fixed
 - Stray files beside a config file (`dds.yaml.save`, `dds.yaml~`, `dds.old.yaml`) were loaded as YAML and merged over the real config. Only `<name>.<ext>` files with a registered loader (yaml, yml, json, xml, conf, ini) are loaded now.

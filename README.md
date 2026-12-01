@@ -29,6 +29,18 @@ Or install it:
 gem install config_files
 ```
 
+### Security: ActiveSupport version
+
+ActiveSupport releases before 8.0.5.2 are affected by a denial-of-service advisory in `safe_constantize`. config_files supports ActiveSupport 6.1 and later so that older Rubies keep working, which means your bundle may resolve to an affected version.
+
+If you are on Ruby 3.2 or later, require a fixed version in your Gemfile:
+
+```ruby
+gem 'activesupport', '>= 8.0.5.2'
+```
+
+On Ruby 2.7 to 3.1, ActiveSupport 8 is not available; whether to accept the advisory or upgrade Ruby is your call.
+
 ## Usage
 
 ```ruby
@@ -84,7 +96,7 @@ config/
 └── app.conf    # Other formats
 ```
 
-All files with the same base name get merged together. Files are processed alphabetically, so `app.json` loads before `app.yml`.
+Files named `<name>.<ext>` get merged together when `<ext>` is a supported format: `yaml`, `yml`, `json`, `xml`, `conf` or `ini` (case-insensitive). Anything else beside them, such as `app.yml.save`, `app.yml~` or `app.old.yml`, is ignored. Files are processed alphabetically, so `app.json` loads before `app.yml`.
 
 ## Static vs Dynamic
 
@@ -199,6 +211,8 @@ end
 
 AppConfig.missing_file  # => {} (empty hash)
 ```
+
+An empty or comment-only file contributes nothing. A file whose top level is not a mapping (a list or a plain value) raises `ConfigFiles::InvalidConfigError` naming the file.
 
 ## Testing
 
