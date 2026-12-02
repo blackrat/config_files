@@ -25,4 +25,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'activesupport', '>= 6.1'
   spec.add_dependency 'rexml', '~> 3.2'
   spec.metadata['rubygems_mfa_required'] = 'true'
+  spec.metadata['source_code_uri'] = 'https://github.com/blackrat/config_files'
+  spec.metadata['changelog_uri'] = 'https://github.com/blackrat/config_files/blob/main/CHANGELOG.md'
+  spec.metadata['bug_tracker_uri'] = 'https://github.com/blackrat/config_files/issues'
 end
