@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
                      '(https://rubygems.org/gems/config_files). This final release depends on ' \
                      'config_files and exists only to point existing users at it. ' \
                      'Replace blackrat_yaml_config with config_files in your Gemfile.'
-  spec.homepage    = 'https://rubygems.org/gems/config_files'
+  spec.homepage    = 'https://github.com/blackrat/config_files'
   spec.license     = 'MIT'
   spec.files       = ['lib/yaml_config.rb', 'README.md']
   spec.require_paths = ['lib']
@@ -21,8 +21,9 @@ Gem::Specification.new do |spec|
   spec.post_install_message = <<~MSG
     blackrat_yaml_config has been renamed to config_files and is no longer maintained.
     Replace `gem 'blackrat_yaml_config'` with `gem 'config_files'` in your Gemfile.
-    See https://rubygems.org/gems/config_files
+    See https://github.com/blackrat/config_files
   MSG
 
+  spec.metadata['source_code_uri'] = 'https://github.com/blackrat/config_files'
   spec.metadata['rubygems_mfa_required'] = 'true'
 end

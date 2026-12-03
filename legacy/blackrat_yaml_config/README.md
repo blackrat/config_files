@@ -21,7 +21,7 @@ Until you switch, this release keeps old code working: `require 'yaml_config'` l
 `YAMLConfig` is an alias for `ConfigFiles`. Behaviour differs from 0.0.3 in two ways: a missing file returns
 `{}` instead of raising `Errno::ENOENT`, and files are merged across all configured directories and formats
 rather than only the first `.yml` found. See the
-[config_files documentation](https://rubygems.org/gems/config_files).
+[config_files README](https://github.com/blackrat/config_files#readme).
 
 ## Maintainer notes
 
