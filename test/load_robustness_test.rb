@@ -48,6 +48,25 @@ class LoadRobustnessTest < Minitest::Test
     assert_equal({ 'a' => 1 }, @klass.dds.to_hash)
   end
 
+  def test_empty_json_file_contributes_nothing
+    write('dds.json', '')
+    write('dds.yaml', "a: 1\n")
+
+    assert_equal({ 'a' => 1 }, @klass.dds.to_hash)
+  end
+
+  def test_json_whitespace_contributes_nothing
+    write('dds.json', " \t\r\n")
+
+    assert_empty(@klass.dds)
+  end
+
+  def test_malformed_json_still_raises
+    write('dds.json', '  {')
+
+    assert_raises(JSON::ParserError) { @klass.dds }
+  end
+
   def test_comment_only_file_contributes_nothing
     write('dds.yaml', "# placeholder\n")
     write('dds.yml', "a: 1\n")
